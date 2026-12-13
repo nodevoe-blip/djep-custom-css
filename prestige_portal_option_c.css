@@ -186,3 +186,16 @@ body.djep-body canvas { filter: grayscale(1) contrast(1.5); }
   .pe-quick { grid-template-columns: repeat(2, 1fr); }
   ul#djep-navigation li a { padding: 8px 10px !important; font-size: 10px !important; }
 }
+
+/* ---------- Fixes found on inner pages ---------- */
+/* Buttons never inherit the italic heading font */
+#djep-content a[class*="button"], #djep-content a[class*="button"]::before, #djep-content a.djep-widgetaction,
+#djep-content input[type=submit], #djep-content input[type=button] {
+  font-family: Verdana, Geneva, sans-serif !important; font-style: normal !important;
+}
+/* Section header rules run the full width of their column */
+.djep-titlebarsmall, .djep-sectiontitle, .djep-titlebarconfirm { width: auto !important; display: block !important; box-sizing: border-box; }
+/* Totals: no colored bars, just a clean summary */
+#djep-content tr[class*="row"] td, #djep-content .djep-totalfeebox td { background: none !important; background-image: none !important; }
+.djep-totalfeerow td, .djep-totaldepositrow td { border-top: 1px solid #e2e2e2 !important; }
+.djep-balancepaidrow td { border-top: 2px solid #292929 !important; font-weight: bold !important; font-size: 13px !important; }
