@@ -224,6 +224,5 @@ body.djep-body canvas { filter: grayscale(1) contrast(1.5); }
 #djep-content .ui-state-active a, #djep-content .ui-tabs .ui-tabs-nav li.ui-tabs-active a { color: #fff !important; }
 #djep-content .ui-corner-all, #djep-content .ui-corner-top, #djep-content .ui-corner-bottom { border-radius: 0 !important; }
 /* Playlist names: keep clear of the "Limit" counter (Verdana runs wider than DJEP's default font) */
-#djep-content .ui-accordion-header { height: auto !important; overflow: hidden; }
-#djep-content .djep-playlisttitle { display: inline-block; max-width: calc(100% - 72px); font-size: 11px !important; line-height: 1.4 !important; vertical-align: top; }
+#djep-content .djep-playlisttitle { display: inline-block; max-width: calc(100% - 84px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: top; font-size: 11px !important; }
 #djep-content .djep-playlistlimits { font-size: 10px !important; color: #6b6b6b !important; }
