@@ -198,6 +198,8 @@ body.djep-body canvas { filter: grayscale(1) contrast(1.5); }
 }
 /* Section header rules run the full width of their column */
 .djep-titlebarsmall, .djep-sectiontitle, .djep-titlebarconfirm { width: auto !important; display: block !important; box-sizing: border-box; }
+/* ...except when DJEP uses them as table header cells (e.g. the Timeline's Time / Activity / Comments) */
+td.djep-titlebarsmall, td.djep-sectiontitle, td.djep-titlebarconfirm, th.djep-titlebarsmall, th.djep-sectiontitle, th.djep-titlebarconfirm { display: table-cell !important; width: auto !important; }
 /* Totals: no colored bars, just a clean summary */
 #djep-content tr[class*="row"], #djep-content tr[class*="row"] td, #djep-content .djep-totalfeebox td { background: none !important; background-image: none !important; }
 .djep-totalfeerow td, .djep-totaldepositrow td { border-top: 1px solid #e2e2e2 !important; }
@@ -303,3 +305,33 @@ body.djep-body .payment_page_div > div:first-of-type { font-family: 'Playfair Di
 @keyframes pe-rise-sm { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes pe-fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes pe-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* ---------- Timeline editor ---------- */
+#djep-content table.djep-timelinetable { width: 100%; }
+#djep-content table.djep-timelinetable tr.djep-tablehover2 td { border-bottom: 1px solid #ececec; padding: 4px 3px !important; vertical-align: middle; }
+#djep-content table.djep-timelinetable tr.djep-tablehover2:hover td { background: #f7f7f7 !important; }
+#djep-content input[class*="djep-timelinetextbox"], #djep-content textarea[class*="djep-timelinetextbox"] {
+  border: 1px solid #dcdcdc !important; background: #fff !important; border-radius: 0 !important;
+  padding: 6px 8px !important; font-size: 12px !important; height: 32px !important; min-height: 32px; line-height: 1.4 !important;
+  box-sizing: border-box !important; vertical-align: middle; resize: vertical;
+}
+#djep-content input[class*="djep-timelinetextbox"]:focus, #djep-content textarea[class*="djep-timelinetextbox"]:focus { border-color: #292929 !important; }
+/* Specificity needed: DJEP's base theme removes these borders with its own !important rule */
+html body.djep-body #djep-content table.djep-timelinetable tr td input.djep-timelinetextbox1,
+html body.djep-body #djep-content table.djep-timelinetable tr td input.djep-timelinetextbox2,
+html body.djep-body #djep-content table.djep-timelinetable tr td textarea.djep-timelinetextbox3 { border: 1px solid #dcdcdc !important; }
+html body.djep-body #djep-content table.djep-timelinetable tr td input[class*="djep-timelinetextbox"]:focus,
+html body.djep-body #djep-content table.djep-timelinetable tr td textarea[class*="djep-timelinetextbox"]:focus { border-color: #292929 !important; }
+/* Row tools: move / down / up / clear as line icons */
+#djep-content img[src$="icon_move.png"], #djep-content img[src$="down.gif"], #djep-content img[src$="up.gif"], #djep-content img[src$="scissors.gif"] {
+  box-sizing: border-box !important; width: 22px !important; height: 22px !important; padding-left: 22px !important; overflow: hidden;
+  background-repeat: no-repeat !important; background-position: center !important; background-size: 16px 16px !important;
+  border: 1px solid #dcdcdc; background-color: #fff; cursor: pointer; transition: background-color .15s, border-color .15s;
+}
+#djep-content img[src$="icon_move.png"] { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23292929%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 2v20M2 12h20M12 2l-3 3M12 2l3 3M12 22l-3-3M12 22l3-3M2 12l3-3M2 12l3 3M22 12l-3-3M22 12l-3 3%22/%3E%3C/svg%3E") !important; cursor: grab; }
+#djep-content img[src$="down.gif"] { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23292929%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m6 9 6 6 6-6%22/%3E%3C/svg%3E") !important; }
+#djep-content img[src$="up.gif"] { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23292929%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m18 15-6-6-6 6%22/%3E%3C/svg%3E") !important; }
+#djep-content img[src$="scissors.gif"] { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23292929%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M18 6 6 18M6 6l12 12%22/%3E%3C/svg%3E") !important; }
+#djep-content img[src$="icon_move.png"]:hover, #djep-content img[src$="down.gif"]:hover, #djep-content img[src$="up.gif"]:hover, #djep-content img[src$="scissors.gif"]:hover { border-color: #292929; background-color: #f4f4f4; }
+/* Auto-save note */
+body.djep-body .djep-autosave, body.djep-body .djep-autosave * { font-family: Verdana, Geneva, sans-serif !important; font-style: normal !important; font-size: 10px !important; color: #6b6b6b !important; }
