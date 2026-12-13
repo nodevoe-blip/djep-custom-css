@@ -343,3 +343,18 @@ body.djep-body .djep-autosave, body.djep-body .djep-autosave * { font-family: Ve
 #djep-content table.djep-timelinetable img[src$="icon_move.png"]:active { cursor: grabbing; }
 #djep-content table.djep-timelinetable td:has(img[src$="scissors.gif"]) { width: 56px; }
 #djep-content table.djep-timelinetable tr.ui-droppable.ui-state-hover td, #djep-content table.djep-timelinetable tr.ui-droppable-hover td { background: #f0f0f0 !important; box-shadow: inset 0 2px 0 #292929; }
+/* Timeline drag: line + tint on the row the item will land in, faded source row, styled drag label.
+   .pe-drop-target / .pe-drag-source are set by a small script in DJEP's Custom Scripting Code
+   (it listens to jQuery UI's own dropover / dropout events, so the line matches where the drop lands). */
+#djep-content table.djep-timelinetable tr.pe-drop-target td { background: #f4f4f4 !important; box-shadow: inset 0 3px 0 #292929 !important; transition: box-shadow .12s ease, background-color .12s ease; }
+#djep-content table.djep-timelinetable tr.pe-drop-target td:first-child { position: relative; }
+#djep-content table.djep-timelinetable tr.pe-drop-target td:first-child::before {
+  content: ""; position: absolute; left: -4px; top: -3px; width: 9px; height: 9px; border-radius: 50%; background: #292929;
+}
+#djep-content table.djep-timelinetable tr.pe-drag-source td { opacity: .45; }
+body.djep-body .djep-searchbutton.ui-draggable-dragging {
+  background: #292929 !important; background-image: none !important; color: #fff !important; border: 0 !important; border-radius: 0 !important;
+  font: bold 10px Verdana, Geneva, sans-serif !important; letter-spacing: .16em; text-transform: uppercase; text-shadow: none !important;
+  padding: 8px 14px !important; height: auto !important; line-height: 1.3 !important; box-shadow: 0 10px 24px rgba(0,0,0,.25) !important; opacity: .95; z-index: 9999;
+}
+body.djep-body:has(.ui-draggable-dragging), body.djep-body:has(.ui-draggable-dragging) * { cursor: grabbing !important; }
