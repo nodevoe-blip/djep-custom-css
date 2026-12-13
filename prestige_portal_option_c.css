@@ -209,3 +209,21 @@ body.djep-body canvas { filter: grayscale(1) contrast(1.5); }
   color: #292929 !important; font-size: 12px !important; font-weight: bold !important; letter-spacing: .16em !important;
   text-transform: uppercase !important; margin: 0 !important; line-height: 1.5 !important;
 }
+
+/* ---------- Music page (jQuery UI tabs, alphabet, playlist accordion) ---------- */
+#djep-content .ui-widget-header, #djep-content .ui-tabs-nav { background: #f4f4f4 !important; background-image: none !important; border: 0 !important; border-radius: 0 !important; }
+#djep-content .ui-widget-content { border-color: #e2e2e2 !important; border-radius: 0 !important; }
+#djep-content .ui-state-default, #djep-content .ui-widget-content .ui-state-default {
+  background: #fff !important; background-image: none !important; border: 1px solid #d9d9d9 !important; border-radius: 0 !important; color: #292929 !important;
+}
+#djep-content .ui-state-default a, #djep-content .ui-state-default a:link { color: #292929 !important; }
+#djep-content .ui-state-hover, #djep-content .ui-state-focus { background: #f4f4f4 !important; border-color: #292929 !important; }
+#djep-content .ui-state-active, #djep-content .ui-widget-content .ui-state-active, #djep-content .ui-tabs .ui-tabs-nav li.ui-tabs-active {
+  background: #292929 !important; background-image: none !important; border-color: #292929 !important; color: #fff !important;
+}
+#djep-content .ui-state-active a, #djep-content .ui-tabs .ui-tabs-nav li.ui-tabs-active a { color: #fff !important; }
+#djep-content .ui-corner-all, #djep-content .ui-corner-top, #djep-content .ui-corner-bottom { border-radius: 0 !important; }
+/* Playlist names: keep clear of the "Limit" counter (Verdana runs wider than DJEP's default font) */
+#djep-content .ui-accordion-header { height: auto !important; overflow: hidden; }
+#djep-content .djep-playlisttitle { display: inline-block; max-width: calc(100% - 72px); font-size: 11px !important; line-height: 1.4 !important; vertical-align: top; }
+#djep-content .djep-playlistlimits { font-size: 10px !important; color: #6b6b6b !important; }
