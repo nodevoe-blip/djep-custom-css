@@ -232,4 +232,4 @@ body.djep-body canvas { filter: grayscale(1) contrast(1.5); }
 }
 #djep-content a.djep-artistsongbuttons:hover, #djep-content a.djep-artistsongbuttonswide:hover { background: #292929 !important; color: #fff !important; border-color: #292929 !important; }
 /* Make a Payment page title */
-body.djep-body .payment_page_div > div:first-child { font-family: 'Playfair Display', Georgia, serif !important; font-style: italic !important; font-weight: 400 !important; }
+body.djep-body .payment_page_div > div:first-of-type { font-family: 'Playfair Display', Georgia, serif !important; font-style: italic !important; font-weight: 400 !important; }
