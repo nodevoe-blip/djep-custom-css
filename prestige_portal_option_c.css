@@ -202,3 +202,9 @@ body.djep-body canvas { filter: grayscale(1) contrast(1.5); }
 #djep-content tr[class*="row"], #djep-content tr[class*="row"] td, #djep-content .djep-totalfeebox td { background: none !important; background-image: none !important; }
 .djep-totalfeerow td, .djep-totaldepositrow td { border-top: 1px solid #e2e2e2 !important; }
 .djep-balancepaidrow td { border-top: 2px solid #292929 !important; font-weight: bold !important; font-size: 13px !important; }
+/* Planning form section headers (grey bars in DJEP's forms) */
+#djep-content td.djep-form-sections { background: none !important; border: 0 !important; border-bottom: 1px solid #292929 !important; padding: 16px 0 8px !important; }
+#djep-content td.djep-form-sections, #djep-content td.djep-form-sections * {
+  color: #292929 !important; font-size: 12px !important; font-weight: bold !important; letter-spacing: .16em !important;
+  text-transform: uppercase !important; margin: 0 !important; line-height: 1.5 !important;
+}
