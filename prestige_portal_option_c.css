@@ -5,6 +5,8 @@
    Linked from DJEP > Website Tools > Client Portal > Appearance (Custom 8).
    Icons: Lucide (ISC license), inlined as SVG.
    ========================================================================== */
+/* Base layout = DJEP's Blue Tabs theme; everything below restyles it */
+@import url('https://peclients.com/clients/includes/stylesheet_djep1.css');
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,500&display=swap');
 
 /* ---------- Base ---------- */
