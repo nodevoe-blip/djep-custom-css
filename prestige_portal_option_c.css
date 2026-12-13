@@ -328,7 +328,7 @@ html body.djep-body #djep-content table.djep-timelinetable tr td textarea[class*
   background-repeat: no-repeat !important; background-position: center !important; background-size: 14px 14px !important;
   border: 1px solid #dcdcdc; background-color: #fff; cursor: pointer; transition: background-color .15s, border-color .15s;
 }
-#djep-content img[src$="icon_move.png"] { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23292929%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 2v20M2 12h20M12 2l-3 3M12 2l3 3M12 22l-3-3M12 22l3-3M2 12l3-3M2 12l3 3M22 12l-3-3M22 12l-3 3%22/%3E%3C/svg%3E") !important; cursor: grab; }
+#djep-content img[src$="icon_move.png"] { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23292929%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%229%22 cy=%225%22 r=%221%22/%3E%3Ccircle cx=%229%22 cy=%2212%22 r=%221%22/%3E%3Ccircle cx=%229%22 cy=%2219%22 r=%221%22/%3E%3Ccircle cx=%2215%22 cy=%225%22 r=%221%22/%3E%3Ccircle cx=%2215%22 cy=%2212%22 r=%221%22/%3E%3Ccircle cx=%2215%22 cy=%2219%22 r=%221%22/%3E%3C/svg%3E") !important; cursor: grab; }
 #djep-content img[src$="down.gif"] { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23292929%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m6 9 6 6 6-6%22/%3E%3C/svg%3E") !important; }
 #djep-content img[src$="up.gif"] { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23292929%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m18 15-6-6-6 6%22/%3E%3C/svg%3E") !important; }
 #djep-content img[src$="scissors.gif"] { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23292929%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M18 6 6 18M6 6l12 12%22/%3E%3C/svg%3E") !important; }
@@ -337,3 +337,9 @@ html body.djep-body #djep-content table.djep-timelinetable tr td textarea[class*
 body.djep-body .djep-autosave, body.djep-body .djep-autosave * { font-family: Verdana, Geneva, sans-serif !important; font-style: normal !important; font-size: 10px !important; color: #6b6b6b !important; }
 #djep-content table.djep-timelinetable td:has(img[src$="scissors.gif"]) { white-space: nowrap; width: 96px; }
 #djep-content table.djep-timelinetable td:has(img[src$="scissors.gif"]) a { display: inline-block; width: auto !important; }
+/* Timeline: drag-and-drop only. Hide the up/down arrows; the grip handle reorders rows */
+#djep-content table.djep-timelinetable a:has(> img[src$="down.gif"]), #djep-content table.djep-timelinetable a:has(> img[src$="up.gif"]) { display: none !important; }
+#djep-content table.djep-timelinetable img[src$="icon_move.png"] { border-color: transparent; background-size: 16px 16px !important; cursor: grab; }
+#djep-content table.djep-timelinetable img[src$="icon_move.png"]:active { cursor: grabbing; }
+#djep-content table.djep-timelinetable td:has(img[src$="scissors.gif"]) { width: 56px; }
+#djep-content table.djep-timelinetable tr.ui-droppable.ui-state-hover td, #djep-content table.djep-timelinetable tr.ui-droppable-hover td { background: #f0f0f0 !important; box-shadow: inset 0 2px 0 #292929; }
