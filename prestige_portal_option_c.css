@@ -112,6 +112,10 @@ body.djep-body .djep-h2, body.djep-body h1 { color: #292929 !important; font-siz
 #djep-content a.djep-eventdetailsbutton:has(br)::before { content: "Event Details"; font-size: 11px; }
 #djep-content a.djep-paymentbutton:has(br)::before { content: "Make a Payment"; font-size: 11px; }
 
+/* Event card buttons: Plan My Event + Event Details on one row, Make a Payment centered under them */
+.djep-singleeventdiv p:has(> a.djep-paymentbutton) { display: flex !important; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin: 0 !important; }
+.djep-singleeventdiv p:has(> a.djep-paymentbutton) > a { margin: 0 !important; }
+
 /* Small Edit / View buttons */
 #djep-content a.djep-readviewbutton {
   display: inline-block !important; background: #fff !important; background-image: none !important; color: #292929 !important;
