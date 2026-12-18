@@ -228,6 +228,11 @@ body.djep-body canvas { filter: grayscale(1) contrast(1.5); }
   #djep-content #tabs [id$="_buttons"], #djep-content #tabs div:has(> a[class*="djep-toplistbuttons"]) { display: flex !important; flex-wrap: wrap; justify-content: center; gap: 6px; width: auto !important; font-size: 0; }
   #djep-content #tabs a[class*="djep-toplistbuttons"] { width: auto !important; flex: 1 1 auto; margin: 0 !important; font-size: 11px !important; text-align: center; }
   #djep-content #tabs a[class*="djep-toplistbuttons4"] { font-size: 10px !important; white-space: nowrap; }
+  #djep-content #tabs .ui-tabs-panel table { table-layout: fixed !important; width: 100% !important; }
+  #djep-content #tabs table:has(> tbody > tr > td > a[class*="djep-toplistbuttons4"]) { display: block !important; }
+  #djep-content #tabs table:has(> tbody > tr > td > a[class*="djep-toplistbuttons4"]) > tbody { display: flex !important; flex-wrap: wrap; gap: 4px; justify-content: center; }
+  #djep-content #tabs tr:has(> td > a[class*="djep-toplistbuttons4"]) { display: contents !important; }
+  #djep-content #tabs tr:has(> td > a[class*="djep-toplistbuttons4"]) > td { padding: 0 !important; width: auto !important; }
   /* Plan My Event > Manage Music: the four tiles become a 2 x 2 grid */
   .djep-managemusicbox table:has(#djep-addsongimage), .djep-managemusicbox table:has(#djep-addsongimage) > tbody { display: block !important; width: 100% !important; }
   .djep-managemusicbox tr:has(> #djep-addsongimage) { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
