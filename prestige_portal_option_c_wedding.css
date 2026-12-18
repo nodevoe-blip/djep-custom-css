@@ -1,7 +1,7 @@
 /* Prestige client portal - Option C, WEDDING version.
    Same as prestige_portal_option_c.css, but the background photo stays in color
    (only darkened a little), with soft shadows so the white logo and menu stay readable. */
-@import url('https://cdn.jsdelivr.net/gh/nodevoe-blip/djep-custom-css@70d01c5/prestige_portal_option_c.css');
+@import url('https://cdn.jsdelivr.net/gh/nodevoe-blip/djep-custom-css@1a67712/prestige_portal_option_c.css');
 
 body.djep-body::before {
   backdrop-filter: brightness(.72) !important;
