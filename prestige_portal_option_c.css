@@ -286,7 +286,7 @@ td.djep-titlebarsmall, td.djep-sectiontitle, td.djep-titlebarconfirm, th.djep-ti
   font: bold 11px/1.3 Verdana, Geneva, sans-serif !important; letter-spacing: .12em !important; text-transform: uppercase !important;
   padding: 9px 12px !important; height: auto !important; box-sizing: border-box !important; margin: 3px !important;
 }
-#djep-content a[class*="djep-toplistbuttons4"] { font-size: 10px !important; letter-spacing: .04em !important; padding: 6px 4px !important; }
+#djep-content a[class*="djep-toplistbuttons4"] { font-size: 10px !important; letter-spacing: .04em !important; padding: 6px 6px !important; width: auto !important; min-width: 44px; white-space: nowrap !important; text-align: center; }
 #djep-content a[class*="djep-toplistbuttons"][class*="_active"], #djep-content a[class*="djep-toplistbuttons"]:hover { background: #292929 !important; color: #fff !important; }
 /* Make a Payment page title */
 body.djep-body .payment_page_div > div:first-of-type { font-family: 'Playfair Display', Georgia, serif !important; font-style: italic !important; font-weight: 400 !important; }
