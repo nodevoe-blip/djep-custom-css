@@ -9,5 +9,3 @@ body.djep-body::before {
 }
 ul#djep-navigation li a { text-shadow: 0 1px 3px rgba(0,0,0,.85), 0 0 10px rgba(0,0,0,.6) !important; }
 #djep-header img { filter: drop-shadow(0 2px 8px rgba(0,0,0,.45)); }
-/* Grand Rapids logo is navy; show it white like Detroit's so it reads on the photo */
-#djep-header img[src*="4b3e516fbc5b449f8b41ceb1355c9aca"] { filter: brightness(0) invert(1) drop-shadow(0 2px 10px rgba(0,0,0,.45)) !important; }
