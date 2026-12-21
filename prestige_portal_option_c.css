@@ -372,7 +372,7 @@ body.djep-body .payment_page_div > div:first-of-type { font-family: 'Playfair Di
 #djep-content table.djep-timelinetable tr.djep-tablehover2:hover td { background: #f7f7f7 !important; }
 #djep-content input[class*="djep-timelinetextbox"], #djep-content textarea[class*="djep-timelinetextbox"] {
   border: 1px solid #dcdcdc !important; background: #fff !important; border-radius: 0 !important;
-  padding: 6px 8px !important; font-size: 12px !important; height: 32px !important; min-height: 32px; line-height: 1.4 !important;
+  padding: 6px 8px !important; font-size: 12px !important; line-height: 1.4 !important;
   box-sizing: border-box !important; vertical-align: middle; resize: vertical;
 }
 #djep-content input[class*="djep-timelinetextbox"]:focus, #djep-content textarea[class*="djep-timelinetextbox"]:focus { border-color: #292929 !important; }
@@ -380,6 +380,12 @@ body.djep-body .payment_page_div > div:first-of-type { font-family: 'Playfair Di
 html body.djep-body #djep-content table.djep-timelinetable tr td input.djep-timelinetextbox1,
 html body.djep-body #djep-content table.djep-timelinetable tr td input.djep-timelinetextbox2,
 html body.djep-body #djep-content table.djep-timelinetable tr td textarea.djep-timelinetextbox3 { border: 1px solid #dcdcdc !important; }
+/* Time / Activity stay one line. Comments (notes) grow to fit their text and can be dragged taller.
+   Height must NOT be !important here, or the drag handle's inline height can't win. */
+#djep-content input[class*="djep-timelinetextbox"] { height: 32px !important; }
+html body.djep-body #djep-content table.djep-timelinetable tr td textarea.djep-timelinetextbox3 {
+  min-height: 32px !important; height: auto; max-height: none !important; resize: vertical !important; overflow: auto; field-sizing: content;
+}
 html body.djep-body #djep-content table.djep-timelinetable tr td input[class*="djep-timelinetextbox"]:focus,
 html body.djep-body #djep-content table.djep-timelinetable tr td textarea[class*="djep-timelinetextbox"]:focus { border-color: #292929 !important; }
 /* Row tools: move / down / up / clear as line icons */
