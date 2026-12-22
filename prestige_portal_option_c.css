@@ -236,9 +236,10 @@ body.djep-body canvas { filter: grayscale(1) contrast(1.5); }
   /* Plan My Event > Manage Music: the four tiles become a 2 x 2 grid.
      No :has() or grid-on-<tr>: iPhone Safari ignored that and kept one squeezed row (12/22/2026). */
   .djep-managemusicbox table, .djep-managemusicbox tbody, .djep-managemusicbox tr { display: block !important; width: 100% !important; }
-  .djep-managemusicbox tr { font-size: 0; }
+  .djep-managemusicbox tr::after { content: ""; display: block; clear: both; }
+  /* Floats, not inline-block: iPhone Safari keeps a gap between inline blocks, so two 50% tiles wrapped (12/22/2026) */
   #djep-addsongimage, #djep-musicrequestsimage, #djep-specialsongsimage, #djep-printrequestsimage {
-    display: inline-block !important; vertical-align: top; box-sizing: border-box !important; width: 50% !important; padding: 4px !important; font-size: 13px;
+    display: block !important; float: left !important; box-sizing: border-box !important; width: 50% !important; padding: 4px !important;
   }
   #djep-addsongimage a, #djep-musicrequestsimage a, #djep-specialsongsimage a, #djep-printrequestsimage a { width: 100% !important; height: 104px !important; margin: 0 !important; background-position: center 22px !important; }
   #djep-addsongimage a::after, #djep-musicrequestsimage a::after, #djep-specialsongsimage a::after, #djep-printrequestsimage a::after { margin-top: 50px; letter-spacing: .1em; white-space: nowrap; }
