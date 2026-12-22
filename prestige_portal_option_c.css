@@ -239,7 +239,7 @@ body.djep-body canvas { filter: grayscale(1) contrast(1.5); }
   .djep-managemusicbox tr::after { content: ""; display: block; clear: both; }
   /* Floats sized from the screen (vw), not the table: iPhone Safari still stacked 50% tiles inside the table (12/22/2026) */
   #djep-addsongimage, #djep-musicrequestsimage, #djep-specialsongsimage, #djep-printrequestsimage {
-    display: block !important; float: left !important; box-sizing: border-box !important; width: calc(50vw - 28px) !important; max-width: 50% !important; min-width: 0 !important; padding: 4px !important; vertical-align: top;
+    display: block !important; float: left !important; box-sizing: border-box !important; width: calc(50vw - 28px) !important; min-width: 0 !important; padding: 4px !important; vertical-align: top;
   }
   #djep-addsongimage a, #djep-musicrequestsimage a, #djep-specialsongsimage a, #djep-printrequestsimage a { width: 100% !important; height: 104px !important; margin: 0 !important; background-position: center 22px !important; }
   #djep-addsongimage a::after, #djep-musicrequestsimage a::after, #djep-specialsongsimage a::after, #djep-printrequestsimage a::after { margin-top: 50px; letter-spacing: .1em; white-space: nowrap; }
