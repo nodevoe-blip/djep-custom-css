@@ -427,3 +427,67 @@ body.djep-body:has(.ui-draggable-dragging) #djep-content table.djep-timelinetabl
   content: ""; position: absolute; left: -4px; top: -3px; width: 9px; height: 9px; border-radius: 50%; background: #292929;
 }
 body.djep-body:has(.ui-draggable-dragging), body.djep-body:has(.ui-draggable-dragging) * { cursor: grabbing !important; }
+
+/* ---------- Timeline: print from the timeline page itself ----------
+   DJEP's own Print button opens print.asp, a fixed-layout page that never loads this
+   stylesheet. So the button is hidden and clients print the timeline page (Ctrl/Cmd+P),
+   which the @media print rules below turn into a clean Prestige-style sheet. */
+.djep-viewtimelinebox a[href*="print_timeline"] { display: none !important; }
+.djep-viewtimelinebox > p.djep-titlebar::after {
+  content: "To print, use your browser's Print (Ctrl+P, Cmd+P, or Share \2192  Print)";
+  display: block; margin-top: 4px; font-family: Verdana, Geneva, sans-serif; font-style: normal;
+  font-size: 10px; letter-spacing: .04em; text-transform: none; color: #777;
+}
+
+@media print {
+  @page { size: letter; margin: .6in .65in; }
+  html, body.djep-body { background: #fff none !important; }
+  body.djep-body::before, body.djep-body::after { display: none !important; content: none !important; }
+  /* show only the timeline: drop everything that isn't the box or one of its ancestors */
+  body.djep-body:has(.djep-viewtimelinebox) *:not(:has(.djep-viewtimelinebox)):not(.djep-viewtimelinebox):not(.djep-viewtimelinebox *) { display: none !important; }
+  body.djep-body:has(.djep-viewtimelinebox) *:has(.djep-viewtimelinebox) {
+    position: static !important; margin: 0 !important; padding: 0 !important; border: 0 !important;
+    background: #fff none !important; box-shadow: none !important; width: auto !important; max-width: none !important;
+    min-height: 0 !important; height: auto !important; float: none !important; transform: none !important;
+  }
+  body.djep-body:has(.djep-viewtimelinebox) { margin: 0 !important; padding: 0 !important; }
+  .djep-viewtimelinebox {
+    width: 100% !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: #fff !important;
+    color: #292929 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .djep-viewtimelinebox > p.djep-titlebar { display: none !important; }
+  .djep-viewtimelinebox > div > div {
+    height: auto !important; overflow: visible !important; border: 0 !important; width: 100% !important; margin: 0 !important;
+  }
+  .djep-viewtimelinebox::before {
+    content: "PRESTIGE WEDDINGS & EVENTS"; display: block; font: 8pt Verdana, Geneva, sans-serif;
+    letter-spacing: .3em; color: #777; margin-bottom: 4px;
+  }
+  .djep-viewtimelinebox table { width: 100% !important; border-collapse: collapse !important; }
+  .djep-viewtimelinebox table td { font: 10pt/1.45 Verdana, Geneva, sans-serif !important; color: #444 !important; padding: 7px 8px !important; }
+  /* row 1 = timeline template name (small label), row 2 = headline written on the timeline */
+  .djep-viewtimelinebox table tr:first-child td {
+    text-align: left !important; padding: 0 0 2px !important; font-size: 8pt !important;
+    letter-spacing: .2em; text-transform: uppercase; color: #777 !important;
+  }
+  .djep-viewtimelinebox table tr:first-child td b { font-weight: normal !important; }
+  .djep-viewtimelinebox table tr:nth-child(2) td {
+    text-align: left !important; padding: 0 0 14px !important; border-bottom: 1.5pt solid #292929 !important;
+    font-size: 10.5pt !important; color: #555 !important;
+  }
+  .djep-viewtimelinebox table tr:nth-child(2) td b:first-child {
+    display: block; font: italic 400 26pt/1.15 'Playfair Display', Georgia, 'Times New Roman', serif !important;
+    color: #292929 !important; margin-bottom: 4px; text-transform: none;
+  }
+  .djep-viewtimelinebox table tr:nth-child(n+3) { break-inside: avoid; page-break-inside: avoid; }
+  .djep-viewtimelinebox table tr:nth-child(n+3) td { border-bottom: 1px solid #ddd !important; vertical-align: top !important; }
+  .djep-viewtimelinebox table tr:nth-child(n+3) td:first-child {
+    width: 1.05in !important; text-align: left !important; white-space: nowrap;
+    font-weight: bold !important; color: #292929 !important;
+  }
+  .djep-viewtimelinebox table tr:nth-child(n+3) td:last-child { width: auto !important; }
+  .djep-viewtimelinebox table tr:nth-child(n+3) td b {
+    display: block; color: #292929 !important; font-size: 10.5pt !important; letter-spacing: .02em; margin-bottom: 2px;
+  }
+  .djep-viewtimelinebox table tr:nth-child(n+3) td b + br { display: none; }
+}
