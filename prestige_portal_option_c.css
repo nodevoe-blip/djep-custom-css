@@ -432,7 +432,7 @@ body.djep-body:has(.ui-draggable-dragging), body.djep-body:has(.ui-draggable-dra
    DJEP's own Print button opens print.asp, a fixed-layout page that never loads this
    stylesheet. So the button is hidden and clients print the timeline page (Ctrl/Cmd+P),
    which the @media print rules below turn into a clean Prestige-style sheet. */
-.djep-viewtimelinebox a[href*="print_timeline"] { display: none !important; }
+html body.djep-body #djep-content .djep-viewtimelinebox a[href*="print_timeline"] { display: none !important; }
 .djep-viewtimelinebox > p.djep-titlebar::after {
   content: "To print, use your browser's Print (Ctrl+P, Cmd+P, or Share \2192  Print)";
   display: block; margin-top: 4px; font-family: Verdana, Geneva, sans-serif; font-style: normal;
