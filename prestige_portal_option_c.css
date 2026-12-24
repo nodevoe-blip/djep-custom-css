@@ -441,7 +441,13 @@ html body.djep-body #djep-content .djep-viewtimelinebox a[href*="print_timeline"
 
 @media print {
   @page { size: letter; margin: .6in .65in; }
-  html, body.djep-body { background: #fff none !important; }
+  html, body.djep-body { background: #fff none !important; height: auto !important; min-height: 0 !important; }
+  body.djep-body:has(.djep-viewtimelinebox) *, body.djep-body:has(.djep-viewtimelinebox) *::before, body.djep-body:has(.djep-viewtimelinebox) *::after {
+    animation: none !important; transition: none !important; box-shadow: none !important; text-shadow: none !important; filter: none !important;
+  }
+  body.djep-body:has(.djep-viewtimelinebox) *:has(.djep-viewtimelinebox), .djep-viewtimelinebox, .djep-viewtimelinebox * { opacity: 1 !important; }
+  /* the Back button and spacers inside the timeline box */
+  .djep-viewtimelinebox > *:not(div[align]), .djep-viewtimelinebox > div[align] > *:not(div) { display: none !important; }
   body.djep-body::before, body.djep-body::after { display: none !important; content: none !important; }
   /* show only the timeline: drop everything that isn't the box or one of its ancestors */
   body.djep-body:has(.djep-viewtimelinebox) *:not(:has(.djep-viewtimelinebox)):not(.djep-viewtimelinebox):not(.djep-viewtimelinebox *) { display: none !important; }
@@ -451,6 +457,10 @@ html body.djep-body #djep-content .djep-viewtimelinebox a[href*="print_timeline"
     min-height: 0 !important; height: auto !important; float: none !important; transform: none !important;
   }
   body.djep-body:has(.djep-viewtimelinebox) { margin: 0 !important; padding: 0 !important; }
+  html body.djep-body:has(.djep-viewtimelinebox) #djep-content {
+    box-shadow: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important;
+    width: auto !important; max-width: none !important; background: #fff !important; animation: none !important;
+  }
   .djep-viewtimelinebox {
     width: 100% !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: #fff !important;
     color: #292929 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact;
