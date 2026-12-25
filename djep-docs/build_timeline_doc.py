@@ -6,7 +6,7 @@ def rows(prefix):
     out = []
     for i in range(1, ROWS + 1):
         out.append(
-            f'<tr class="pt-row" data-e="<{prefix}_line_{i}_time><{prefix}_line_{i}_activity>"><td class="pt-time"><{prefix}_line_{i}_time></td>'
+            f'<tr class="pt-row" data-e="<{prefix}_line_{i}_time><{prefix}_line_{i}_activity>" data-a="<{prefix}_line_{i}_activity>"><td class="pt-time"><{prefix}_line_{i}_time></td>'
             f'<td class="pt-act"><{prefix}_line_{i}_activity></td>\n'
             f'<td class="pt-notes"><{prefix}_line_{i}_comments></td></tr>'
         )
@@ -38,11 +38,11 @@ CSS = """
 .pt-row { page-break-inside: avoid; break-inside: avoid; }
 /* empty slots disappear */
 .pt-row[data-e=""], .pt-section[data-e=""] { display: none; }
-/* key moments (marked by the script below) */
-.pt-row.pt-key td { background: #f4f2ee; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.pt-row.pt-key .pt-time { border-left: 3pt solid #292929; padding-left: 7px; }
-.pt-row.pt-key .pt-act { text-transform: uppercase; letter-spacing: .06em; font-size: 9pt; }
-.pt-row:not(.pt-key) .pt-time { padding-left: 10px; }
+/* key moments: matched from the activity text */
+:is(.pt-row[data-a*="ceremony" i], .pt-row[data-a*="processional" i], .pt-row[data-a*="recessional" i], .pt-row[data-a*="grand entrance" i], .pt-row[data-a*="introduction" i], .pt-row[data-a*="first dance" i], .pt-row[data-a*="toast" i], .pt-row[data-a*="speech" i], .pt-row[data-a*="blessing" i], .pt-row[data-a*="cake" i], .pt-row[data-a*="father" i], .pt-row[data-a*="mother" i], .pt-row[data-a*="parent" i], .pt-row[data-a*="anniversary" i], .pt-row[data-a*="bouquet" i], .pt-row[data-a*="garter" i], .pt-row[data-a*="sparkler" i], .pt-row[data-a*="send off" i], .pt-row[data-a*="send-off" i], .pt-row[data-a*="exit" i], .pt-row[data-a*="last dance" i], .pt-row[data-a*="last song" i], .pt-row[data-a*="first look" i]) td { background: #f4f2ee; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+:is(.pt-row[data-a*="ceremony" i], .pt-row[data-a*="processional" i], .pt-row[data-a*="recessional" i], .pt-row[data-a*="grand entrance" i], .pt-row[data-a*="introduction" i], .pt-row[data-a*="first dance" i], .pt-row[data-a*="toast" i], .pt-row[data-a*="speech" i], .pt-row[data-a*="blessing" i], .pt-row[data-a*="cake" i], .pt-row[data-a*="father" i], .pt-row[data-a*="mother" i], .pt-row[data-a*="parent" i], .pt-row[data-a*="anniversary" i], .pt-row[data-a*="bouquet" i], .pt-row[data-a*="garter" i], .pt-row[data-a*="sparkler" i], .pt-row[data-a*="send off" i], .pt-row[data-a*="send-off" i], .pt-row[data-a*="exit" i], .pt-row[data-a*="last dance" i], .pt-row[data-a*="last song" i], .pt-row[data-a*="first look" i]) .pt-time { border-left: 3pt solid #292929; padding-left: 7px; }
+:is(.pt-row[data-a*="ceremony" i], .pt-row[data-a*="processional" i], .pt-row[data-a*="recessional" i], .pt-row[data-a*="grand entrance" i], .pt-row[data-a*="introduction" i], .pt-row[data-a*="first dance" i], .pt-row[data-a*="toast" i], .pt-row[data-a*="speech" i], .pt-row[data-a*="blessing" i], .pt-row[data-a*="cake" i], .pt-row[data-a*="father" i], .pt-row[data-a*="mother" i], .pt-row[data-a*="parent" i], .pt-row[data-a*="anniversary" i], .pt-row[data-a*="bouquet" i], .pt-row[data-a*="garter" i], .pt-row[data-a*="sparkler" i], .pt-row[data-a*="send off" i], .pt-row[data-a*="send-off" i], .pt-row[data-a*="exit" i], .pt-row[data-a*="last dance" i], .pt-row[data-a*="last song" i], .pt-row[data-a*="first look" i]) .pt-act { text-transform: uppercase; letter-spacing: .06em; font-size: 9pt; }
+.pt-tl td.pt-time { padding-left: 10px; }
 .pt-foot { margin-top: 16px; padding-top: 8px; border-top: 1px solid #ddd; font-size: 7.5pt; color: #888; letter-spacing: .06em; }
 .pt-foot span { float: right; }
 </style>
