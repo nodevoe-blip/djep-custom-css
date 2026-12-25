@@ -6,7 +6,7 @@ def rows(prefix):
     out = []
     for i in range(1, ROWS + 1):
         out.append(
-            f'<tr class="pt-row"><td class="pt-time"><{prefix}_line_{i}_time></td>'
+            f'<tr class="pt-row" data-e="<{prefix}_line_{i}_time><{prefix}_line_{i}_activity>"><td class="pt-time"><{prefix}_line_{i}_time></td>'
             f'<td class="pt-act"><{prefix}_line_{i}_activity></td>\n'
             f'<td class="pt-notes"><{prefix}_line_{i}_comments></td></tr>'
         )
@@ -37,12 +37,7 @@ CSS = """
 .pt-notes { color: #555; font-size: 8.8pt; white-space: pre-line; }
 .pt-row { page-break-inside: avoid; break-inside: avoid; }
 /* empty slots disappear */
-.pt-row:has(> .pt-time:empty):has(> .pt-act:empty),
-.pt-row:has(> .pt-time > br:only-child):has(> .pt-act > br:only-child),
-.pt-row:has(> .pt-time:empty):has(> .pt-act > br:only-child),
-.pt-row:has(> .pt-time > br:only-child):has(> .pt-act:empty) { display: none; }
-.pt-section:has(.pt-row:first-child > .pt-act:empty),
-.pt-section:has(.pt-row:first-child > .pt-act > br:only-child) { display: none; }
+.pt-row[data-e=""], .pt-section[data-e=""] { display: none; }
 /* key moments (marked by the script below) */
 .pt-row.pt-key td { background: #f4f2ee; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .pt-row.pt-key .pt-time { border-left: 3pt solid #292929; padding-left: 7px; }
@@ -75,7 +70,7 @@ SCRIPT = """
 """
 
 def section(title, prefix):
-    return f"""<div class="pt-section">
+    return f"""<div class="pt-section" data-e="<{prefix}_line_1_activity>">
 <div class="pt-h">{title}</div>
 <table class="pt-tl"><colgroup><col class="c1"><col class="c2"><col></colgroup><tbody>
 {rows(prefix)}
