@@ -37,8 +37,8 @@ CSS = """
 .pt-notes { color: #555; font-size: 8.8pt; white-space: pre-line; }
 .pt-row { page-break-inside: avoid; break-inside: avoid; }
 /* empty slots disappear */
-.pt-row:has(.pt-time:empty):has(.pt-act:empty):has(.pt-notes:empty) { display: none; }
-.pt-section:not(:has(.pt-act:not(:empty))):not(:has(.pt-time:not(:empty))) { display: none; }
+.pt-row:has(.pt-time:is(:empty, :has(> br:only-child))):has(.pt-act:is(:empty, :has(> br:only-child))) { display: none; }
+.pt-section:not(:has(.pt-act:not(:empty):not(:has(> br:only-child)))) { display: none; }
 /* key moments (marked by the script below) */
 .pt-row.pt-key td { background: #f4f2ee; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .pt-row.pt-key .pt-time { border-left: 3pt solid #292929; padding-left: 7px; }
@@ -86,7 +86,7 @@ HTML = CSS + f"""
 <hr class="pt-rule">
 <table class="pt-facts"><tr>
 <td><span class="pt-label">Venue</span><span class="pt-val"><event_location_name><br><event_location_city>, <event_location_state></span></td>
-<td><span class="pt-label">Ceremony / Room</span><span class="pt-val"><event_location_room1></span></td>
+<td><span class="pt-label">Couple</span><span class="pt-val"><first_name> <last_name><br><custom_client_field1> <custom_client_field2></span></td>
 <td><span class="pt-label">Event Hours</span><span class="pt-val"><start_time> - <end_time><br>Setup <setup_time></span></td>
 <td><span class="pt-label">Guests</span><span class="pt-val"><guest_count></span></td>
 </tr></table>
@@ -95,7 +95,7 @@ HTML = CSS + f"""
 {section('Second Timeline', 'timeline2')}
 <div class="pt-foot">Prestige Weddings &amp; Events &middot; prestigeweddings.com &middot; 248.823.6190<span>Event <event_id></span></div>
 </div>
-""" + SCRIPT
+"""
 
 open('/home/claude/tlprint/timeline_doc.html', 'w').write(HTML)
 print(len(HTML), max(len(l) for l in HTML.splitlines()))
