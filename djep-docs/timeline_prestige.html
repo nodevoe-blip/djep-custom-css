@@ -23,8 +23,12 @@
 .pt-notes { color: #555; font-size: 8.8pt; white-space: pre-line; }
 .pt-row { page-break-inside: avoid; break-inside: avoid; }
 /* empty slots disappear */
-.pt-row:has(.pt-time:is(:empty, :has(> br:only-child))):has(.pt-act:is(:empty, :has(> br:only-child))) { display: none; }
-.pt-section:not(:has(.pt-act:not(:empty):not(:has(> br:only-child)))) { display: none; }
+.pt-row:has(> .pt-time:empty):has(> .pt-act:empty),
+.pt-row:has(> .pt-time > br:only-child):has(> .pt-act > br:only-child),
+.pt-row:has(> .pt-time:empty):has(> .pt-act > br:only-child),
+.pt-row:has(> .pt-time > br:only-child):has(> .pt-act:empty) { display: none; }
+.pt-section:has(.pt-row:first-child > .pt-act:empty),
+.pt-section:has(.pt-row:first-child > .pt-act > br:only-child) { display: none; }
 /* key moments (marked by the script below) */
 .pt-row.pt-key td { background: #f4f2ee; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .pt-row.pt-key .pt-time { border-left: 3pt solid #292929; padding-left: 7px; }
