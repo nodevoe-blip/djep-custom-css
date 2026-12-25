@@ -1,0 +1,279 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,500&display=swap');
+@page { size: letter; margin: .55in .6in; }
+.pt { font-family: Verdana, Geneva, sans-serif; color: #292929; font-size: 9.5pt; line-height: 1.45; max-width: 7.4in; margin: 0 auto; }
+.pt * { box-sizing: border-box; }
+.pt-brand { font-size: 7.5pt; letter-spacing: .32em; color: #777; text-transform: uppercase; }
+.pt-title { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 400; font-size: 26pt; line-height: 1.1; margin: 6px 0 2px; color: #292929; }
+.pt-sub { font-size: 9pt; color: #555; letter-spacing: .04em; }
+.pt-rule { border: 0; border-top: 1.5pt solid #292929; margin: 12px 0 0; }
+.pt-facts { width: 100%; border-collapse: collapse; margin: 0 0 4px; }
+.pt-facts td { width: 25%; vertical-align: top; padding: 10px 10px 10px 0; border-bottom: 1px solid #ddd; }
+.pt-label { display: block; font-size: 6.8pt; letter-spacing: .22em; text-transform: uppercase; color: #888; margin-bottom: 3px; }
+.pt-val { font-size: 9pt; color: #292929; }
+.pt-team { font-size: 8.5pt; color: #444; padding: 8px 0 2px; }
+.pt-team .pt-label { display: inline; margin-right: 6px; }
+.pt-h { font-size: 7.5pt; letter-spacing: .28em; text-transform: uppercase; color: #292929; font-weight: bold; margin: 18px 0 0; padding-bottom: 6px; border-bottom: 1.5pt solid #292929; }
+.pt-tl { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.pt-tl col.c1 { width: 1.0in; } .pt-tl col.c2 { width: 2.05in; }
+.pt-tl td { vertical-align: top; padding: 7px 8px 7px 0; border-bottom: 1px solid #e2e2e2; }
+.pt-time { font-weight: bold; white-space: nowrap; color: #292929; font-size: 9pt; }
+.pt-act { font-weight: bold; color: #292929; font-size: 9.5pt; }
+.pt-notes { color: #555; font-size: 8.8pt; white-space: pre-line; }
+.pt-row { page-break-inside: avoid; break-inside: avoid; }
+/* empty slots disappear */
+.pt-row:has(.pt-time:empty):has(.pt-act:empty):has(.pt-notes:empty) { display: none; }
+.pt-section:not(:has(.pt-act:not(:empty))):not(:has(.pt-time:not(:empty))) { display: none; }
+/* key moments (marked by the script below) */
+.pt-row.pt-key td { background: #f4f2ee; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.pt-row.pt-key .pt-time { border-left: 3pt solid #292929; padding-left: 7px; }
+.pt-row.pt-key .pt-act { text-transform: uppercase; letter-spacing: .06em; font-size: 9pt; }
+.pt-row:not(.pt-key) .pt-time { padding-left: 10px; }
+.pt-foot { margin-top: 16px; padding-top: 8px; border-top: 1px solid #ddd; font-size: 7.5pt; color: #888; letter-spacing: .06em; }
+.pt-foot span { float: right; }
+</style>
+
+<div class="pt">
+<div class="pt-brand">Prestige Weddings &amp; Events</div>
+<div class="pt-title"><event_name></div>
+<div class="pt-sub"><event_date_long></div>
+<hr class="pt-rule">
+<table class="pt-facts"><tr>
+<td><span class="pt-label">Venue</span><span class="pt-val"><event_location_name><br><event_location_city>, <event_location_state></span></td>
+<td><span class="pt-label">Ceremony / Room</span><span class="pt-val"><event_location_room1></span></td>
+<td><span class="pt-label">Event Hours</span><span class="pt-val"><start_time> - <end_time><br>Setup <setup_time></span></td>
+<td><span class="pt-label">Guests</span><span class="pt-val"><guest_count></span></td>
+</tr></table>
+<div class="pt-team"><span class="pt-label">Your Prestige Team</span><employee_names_and_roles_list_comma_separated></div>
+<div class="pt-section">
+<div class="pt-h">Timeline</div>
+<table class="pt-tl"><colgroup><col class="c1"><col class="c2"><col></colgroup><tbody>
+<tr class="pt-row"><td class="pt-time"><timeline_line_1_time></td><td class="pt-act"><timeline_line_1_activity></td>
+<td class="pt-notes"><timeline_line_1_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_2_time></td><td class="pt-act"><timeline_line_2_activity></td>
+<td class="pt-notes"><timeline_line_2_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_3_time></td><td class="pt-act"><timeline_line_3_activity></td>
+<td class="pt-notes"><timeline_line_3_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_4_time></td><td class="pt-act"><timeline_line_4_activity></td>
+<td class="pt-notes"><timeline_line_4_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_5_time></td><td class="pt-act"><timeline_line_5_activity></td>
+<td class="pt-notes"><timeline_line_5_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_6_time></td><td class="pt-act"><timeline_line_6_activity></td>
+<td class="pt-notes"><timeline_line_6_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_7_time></td><td class="pt-act"><timeline_line_7_activity></td>
+<td class="pt-notes"><timeline_line_7_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_8_time></td><td class="pt-act"><timeline_line_8_activity></td>
+<td class="pt-notes"><timeline_line_8_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_9_time></td><td class="pt-act"><timeline_line_9_activity></td>
+<td class="pt-notes"><timeline_line_9_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_10_time></td><td class="pt-act"><timeline_line_10_activity></td>
+<td class="pt-notes"><timeline_line_10_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_11_time></td><td class="pt-act"><timeline_line_11_activity></td>
+<td class="pt-notes"><timeline_line_11_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_12_time></td><td class="pt-act"><timeline_line_12_activity></td>
+<td class="pt-notes"><timeline_line_12_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_13_time></td><td class="pt-act"><timeline_line_13_activity></td>
+<td class="pt-notes"><timeline_line_13_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_14_time></td><td class="pt-act"><timeline_line_14_activity></td>
+<td class="pt-notes"><timeline_line_14_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_15_time></td><td class="pt-act"><timeline_line_15_activity></td>
+<td class="pt-notes"><timeline_line_15_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_16_time></td><td class="pt-act"><timeline_line_16_activity></td>
+<td class="pt-notes"><timeline_line_16_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_17_time></td><td class="pt-act"><timeline_line_17_activity></td>
+<td class="pt-notes"><timeline_line_17_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_18_time></td><td class="pt-act"><timeline_line_18_activity></td>
+<td class="pt-notes"><timeline_line_18_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_19_time></td><td class="pt-act"><timeline_line_19_activity></td>
+<td class="pt-notes"><timeline_line_19_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_20_time></td><td class="pt-act"><timeline_line_20_activity></td>
+<td class="pt-notes"><timeline_line_20_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_21_time></td><td class="pt-act"><timeline_line_21_activity></td>
+<td class="pt-notes"><timeline_line_21_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_22_time></td><td class="pt-act"><timeline_line_22_activity></td>
+<td class="pt-notes"><timeline_line_22_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_23_time></td><td class="pt-act"><timeline_line_23_activity></td>
+<td class="pt-notes"><timeline_line_23_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_24_time></td><td class="pt-act"><timeline_line_24_activity></td>
+<td class="pt-notes"><timeline_line_24_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_25_time></td><td class="pt-act"><timeline_line_25_activity></td>
+<td class="pt-notes"><timeline_line_25_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_26_time></td><td class="pt-act"><timeline_line_26_activity></td>
+<td class="pt-notes"><timeline_line_26_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_27_time></td><td class="pt-act"><timeline_line_27_activity></td>
+<td class="pt-notes"><timeline_line_27_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_28_time></td><td class="pt-act"><timeline_line_28_activity></td>
+<td class="pt-notes"><timeline_line_28_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_29_time></td><td class="pt-act"><timeline_line_29_activity></td>
+<td class="pt-notes"><timeline_line_29_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_30_time></td><td class="pt-act"><timeline_line_30_activity></td>
+<td class="pt-notes"><timeline_line_30_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_31_time></td><td class="pt-act"><timeline_line_31_activity></td>
+<td class="pt-notes"><timeline_line_31_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_32_time></td><td class="pt-act"><timeline_line_32_activity></td>
+<td class="pt-notes"><timeline_line_32_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_33_time></td><td class="pt-act"><timeline_line_33_activity></td>
+<td class="pt-notes"><timeline_line_33_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_34_time></td><td class="pt-act"><timeline_line_34_activity></td>
+<td class="pt-notes"><timeline_line_34_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_35_time></td><td class="pt-act"><timeline_line_35_activity></td>
+<td class="pt-notes"><timeline_line_35_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_36_time></td><td class="pt-act"><timeline_line_36_activity></td>
+<td class="pt-notes"><timeline_line_36_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_37_time></td><td class="pt-act"><timeline_line_37_activity></td>
+<td class="pt-notes"><timeline_line_37_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_38_time></td><td class="pt-act"><timeline_line_38_activity></td>
+<td class="pt-notes"><timeline_line_38_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_39_time></td><td class="pt-act"><timeline_line_39_activity></td>
+<td class="pt-notes"><timeline_line_39_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_40_time></td><td class="pt-act"><timeline_line_40_activity></td>
+<td class="pt-notes"><timeline_line_40_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_41_time></td><td class="pt-act"><timeline_line_41_activity></td>
+<td class="pt-notes"><timeline_line_41_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_42_time></td><td class="pt-act"><timeline_line_42_activity></td>
+<td class="pt-notes"><timeline_line_42_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_43_time></td><td class="pt-act"><timeline_line_43_activity></td>
+<td class="pt-notes"><timeline_line_43_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_44_time></td><td class="pt-act"><timeline_line_44_activity></td>
+<td class="pt-notes"><timeline_line_44_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_45_time></td><td class="pt-act"><timeline_line_45_activity></td>
+<td class="pt-notes"><timeline_line_45_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_46_time></td><td class="pt-act"><timeline_line_46_activity></td>
+<td class="pt-notes"><timeline_line_46_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_47_time></td><td class="pt-act"><timeline_line_47_activity></td>
+<td class="pt-notes"><timeline_line_47_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_48_time></td><td class="pt-act"><timeline_line_48_activity></td>
+<td class="pt-notes"><timeline_line_48_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_49_time></td><td class="pt-act"><timeline_line_49_activity></td>
+<td class="pt-notes"><timeline_line_49_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline_line_50_time></td><td class="pt-act"><timeline_line_50_activity></td>
+<td class="pt-notes"><timeline_line_50_comments></td></tr>
+</tbody></table>
+</div>
+<div class="pt-section">
+<div class="pt-h">Second Timeline</div>
+<table class="pt-tl"><colgroup><col class="c1"><col class="c2"><col></colgroup><tbody>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_1_time></td><td class="pt-act"><timeline2_line_1_activity></td>
+<td class="pt-notes"><timeline2_line_1_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_2_time></td><td class="pt-act"><timeline2_line_2_activity></td>
+<td class="pt-notes"><timeline2_line_2_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_3_time></td><td class="pt-act"><timeline2_line_3_activity></td>
+<td class="pt-notes"><timeline2_line_3_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_4_time></td><td class="pt-act"><timeline2_line_4_activity></td>
+<td class="pt-notes"><timeline2_line_4_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_5_time></td><td class="pt-act"><timeline2_line_5_activity></td>
+<td class="pt-notes"><timeline2_line_5_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_6_time></td><td class="pt-act"><timeline2_line_6_activity></td>
+<td class="pt-notes"><timeline2_line_6_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_7_time></td><td class="pt-act"><timeline2_line_7_activity></td>
+<td class="pt-notes"><timeline2_line_7_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_8_time></td><td class="pt-act"><timeline2_line_8_activity></td>
+<td class="pt-notes"><timeline2_line_8_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_9_time></td><td class="pt-act"><timeline2_line_9_activity></td>
+<td class="pt-notes"><timeline2_line_9_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_10_time></td><td class="pt-act"><timeline2_line_10_activity></td>
+<td class="pt-notes"><timeline2_line_10_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_11_time></td><td class="pt-act"><timeline2_line_11_activity></td>
+<td class="pt-notes"><timeline2_line_11_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_12_time></td><td class="pt-act"><timeline2_line_12_activity></td>
+<td class="pt-notes"><timeline2_line_12_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_13_time></td><td class="pt-act"><timeline2_line_13_activity></td>
+<td class="pt-notes"><timeline2_line_13_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_14_time></td><td class="pt-act"><timeline2_line_14_activity></td>
+<td class="pt-notes"><timeline2_line_14_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_15_time></td><td class="pt-act"><timeline2_line_15_activity></td>
+<td class="pt-notes"><timeline2_line_15_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_16_time></td><td class="pt-act"><timeline2_line_16_activity></td>
+<td class="pt-notes"><timeline2_line_16_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_17_time></td><td class="pt-act"><timeline2_line_17_activity></td>
+<td class="pt-notes"><timeline2_line_17_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_18_time></td><td class="pt-act"><timeline2_line_18_activity></td>
+<td class="pt-notes"><timeline2_line_18_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_19_time></td><td class="pt-act"><timeline2_line_19_activity></td>
+<td class="pt-notes"><timeline2_line_19_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_20_time></td><td class="pt-act"><timeline2_line_20_activity></td>
+<td class="pt-notes"><timeline2_line_20_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_21_time></td><td class="pt-act"><timeline2_line_21_activity></td>
+<td class="pt-notes"><timeline2_line_21_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_22_time></td><td class="pt-act"><timeline2_line_22_activity></td>
+<td class="pt-notes"><timeline2_line_22_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_23_time></td><td class="pt-act"><timeline2_line_23_activity></td>
+<td class="pt-notes"><timeline2_line_23_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_24_time></td><td class="pt-act"><timeline2_line_24_activity></td>
+<td class="pt-notes"><timeline2_line_24_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_25_time></td><td class="pt-act"><timeline2_line_25_activity></td>
+<td class="pt-notes"><timeline2_line_25_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_26_time></td><td class="pt-act"><timeline2_line_26_activity></td>
+<td class="pt-notes"><timeline2_line_26_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_27_time></td><td class="pt-act"><timeline2_line_27_activity></td>
+<td class="pt-notes"><timeline2_line_27_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_28_time></td><td class="pt-act"><timeline2_line_28_activity></td>
+<td class="pt-notes"><timeline2_line_28_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_29_time></td><td class="pt-act"><timeline2_line_29_activity></td>
+<td class="pt-notes"><timeline2_line_29_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_30_time></td><td class="pt-act"><timeline2_line_30_activity></td>
+<td class="pt-notes"><timeline2_line_30_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_31_time></td><td class="pt-act"><timeline2_line_31_activity></td>
+<td class="pt-notes"><timeline2_line_31_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_32_time></td><td class="pt-act"><timeline2_line_32_activity></td>
+<td class="pt-notes"><timeline2_line_32_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_33_time></td><td class="pt-act"><timeline2_line_33_activity></td>
+<td class="pt-notes"><timeline2_line_33_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_34_time></td><td class="pt-act"><timeline2_line_34_activity></td>
+<td class="pt-notes"><timeline2_line_34_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_35_time></td><td class="pt-act"><timeline2_line_35_activity></td>
+<td class="pt-notes"><timeline2_line_35_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_36_time></td><td class="pt-act"><timeline2_line_36_activity></td>
+<td class="pt-notes"><timeline2_line_36_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_37_time></td><td class="pt-act"><timeline2_line_37_activity></td>
+<td class="pt-notes"><timeline2_line_37_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_38_time></td><td class="pt-act"><timeline2_line_38_activity></td>
+<td class="pt-notes"><timeline2_line_38_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_39_time></td><td class="pt-act"><timeline2_line_39_activity></td>
+<td class="pt-notes"><timeline2_line_39_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_40_time></td><td class="pt-act"><timeline2_line_40_activity></td>
+<td class="pt-notes"><timeline2_line_40_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_41_time></td><td class="pt-act"><timeline2_line_41_activity></td>
+<td class="pt-notes"><timeline2_line_41_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_42_time></td><td class="pt-act"><timeline2_line_42_activity></td>
+<td class="pt-notes"><timeline2_line_42_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_43_time></td><td class="pt-act"><timeline2_line_43_activity></td>
+<td class="pt-notes"><timeline2_line_43_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_44_time></td><td class="pt-act"><timeline2_line_44_activity></td>
+<td class="pt-notes"><timeline2_line_44_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_45_time></td><td class="pt-act"><timeline2_line_45_activity></td>
+<td class="pt-notes"><timeline2_line_45_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_46_time></td><td class="pt-act"><timeline2_line_46_activity></td>
+<td class="pt-notes"><timeline2_line_46_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_47_time></td><td class="pt-act"><timeline2_line_47_activity></td>
+<td class="pt-notes"><timeline2_line_47_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_48_time></td><td class="pt-act"><timeline2_line_48_activity></td>
+<td class="pt-notes"><timeline2_line_48_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_49_time></td><td class="pt-act"><timeline2_line_49_activity></td>
+<td class="pt-notes"><timeline2_line_49_comments></td></tr>
+<tr class="pt-row"><td class="pt-time"><timeline2_line_50_time></td><td class="pt-act"><timeline2_line_50_activity></td>
+<td class="pt-notes"><timeline2_line_50_comments></td></tr>
+</tbody></table>
+</div>
+<div class="pt-foot">Prestige Weddings &amp; Events &middot; prestigeweddings.com &middot; 248.823.6190<span>Event <event_id></span></div>
+</div>
+
+<script>
+(function () {
+  var KEY = /(ceremony|processional|recessional|grand entrance|introduction|first dance|toast|speech|blessing|cake|father|mother|parent dance|anniversary dance|bouquet|garter|sparkler|send[- ]?off|exit|last dance|last song|first look|reveal)/i;
+  var rows = document.querySelectorAll('.pt-row');
+  for (var i = 0; i < rows.length; i++) {
+    var t = rows[i].querySelector('.pt-time'), a = rows[i].querySelector('.pt-act'), n = rows[i].querySelector('.pt-notes');
+    var txt = (a.textContent + t.textContent + n.textContent).replace(/\s|\u00a0/g, '');
+    if (!txt) { rows[i].style.display = 'none'; continue; }
+    if (KEY.test(a.textContent)) rows[i].className += ' pt-key';
+  }
+  var secs = document.querySelectorAll('.pt-section');
+  for (var j = 0; j < secs.length; j++) {
+    var vis = 0, r = secs[j].querySelectorAll('.pt-row');
+    for (var k = 0; k < r.length; k++) if (r[k].style.display !== 'none') vis++;
+    if (!vis) secs[j].style.display = 'none';
+  }
+})();
+</script>
